@@ -32,6 +32,11 @@
     {
       "key": "test_password",
       "value": ""
+    },
+    {
+      "key": "uid_destino",
+      "value": "",
+      "type": "string"
     }
   ],
   "item": [
@@ -553,6 +558,146 @@
             "checkOffensiveContent"
           ]
         }
+      },
+      "response": []
+    },
+    {
+      "name": "10. Función updateManagedUser - sin token",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Sin token la función de gestión responde HTTP 401', () => pm.response.to.have.status(401));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"uid\": \"uid-de-prueba\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{functions_base}}/updateManagedUser",
+          "host": [
+            "{{functions_base}}"
+          ],
+          "path": [
+            "updateManagedUser"
+          ]
+        },
+        "description": "Evidencia del control de autenticación de la función de gestión de usuarios."
+      },
+      "response": []
+    },
+    {
+      "name": "11. Función updateManagedUser - token de un vecino (ejecutar antes la solicitud 0 con un usuario vecino)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Un usuario que no es de seguridad recibe HTTP 403', () => pm.response.to.have.status(403));",
+              "pm.test('El mensaje indica que no está autorizado', () => pm.expect(pm.response.json().error).to.eql('No autorizado.'));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{id_token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"uid\": \"uid-de-prueba\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{functions_base}}/updateManagedUser",
+          "host": [
+            "{{functions_base}}"
+          ],
+          "path": [
+            "updateManagedUser"
+          ]
+        },
+        "description": "Evidencia de que solo el rol de seguridad puede usar la función. El rol se verifica antes de leer el cuerpo."
+      },
+      "response": []
+    },
+    {
+      "name": "12. Función updateManagedUser - usuario de seguridad contra otro usuario de seguridad (ejecutar antes la solicitud 0 con un usuario de seguridad)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Se definió uid_destino (UID de OTRO usuario de seguridad)', () => pm.expect(pm.variables.replaceIn('{{uid_destino}}')).to.not.include('{{'));",
+              "pm.test('Un usuario de seguridad no puede gestionar a otro usuario de seguridad (HTTP 403)', () => pm.response.to.have.status(403));",
+              "pm.test('El mensaje indica que solo gestiona usuarios que creó', () => pm.expect(pm.response.json().error).to.include('creaste'));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{id_token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"uid\": \"{{uid_destino}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{functions_base}}/updateManagedUser",
+          "host": [
+            "{{functions_base}}"
+          ],
+          "path": [
+            "updateManagedUser"
+          ]
+        },
+        "description": "uid_destino es el UID de OTRO usuario de seguridad. Se envía solo el uid: la función responde 403 antes de validar o modificar datos, y si la restricción fallara respondería 400 por datos incompletos, sin modificar nada. No usar deleteManagedUser en pruebas negativas."
       },
       "response": []
     }
