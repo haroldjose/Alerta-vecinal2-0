@@ -1,0 +1,69 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    // ===== Funciones auxiliares (consultan el perfil en Firestore) =====
+
+    // Tiene sesion Y un perfil creado por el usuario de seguridad.
+    function isRegistered() {
+      return request.auth != null
+        && firestore.exists(/databases/(default)/documents/users/$(request.auth.uid));
+    }
+
+    function isAdmin() {
+      return isRegistered()
+        && firestore.get(/databases/(default)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    function isImage() {
+      return request.resource.contentType.matches('image/.*');
+    }
+
+    function underLimit() {
+      return request.resource.size < 5 * 1024 * 1024;
+    }
+
+    // ===== Imagenes de perfil: solo el dueno las sube y las elimina =====
+    match /profile_images/{userId} {
+      allow read: if isRegistered();
+
+      allow create, update: if isRegistered()
+        && request.auth.uid == userId
+        && isImage()
+        && underLimit();
+
+      allow delete: if isRegistered() && request.auth.uid == userId;
+    }
+
+    // ===== Imagenes de reportes =====
+    match /reports/{reportId} {
+      allow read: if isRegistered();
+
+      // Subir una imagen nueva: cualquier usuario registrado, solo imagenes
+      // de hasta 5 MB. Si el reporte ya existe, solo su dueno puede subirla
+      // (tambien se exige aqui por si una sobrescritura se evalua como create).
+      allow create: if isRegistered() && isImage() && underLimit()
+        && (
+          !firestore.exists(/databases/(default)/documents/reports/$(reportId))
+          || firestore.get(/databases/(default)/documents/reports/$(reportId)).data.userId == request.auth.uid
+        );
+
+      // Reemplazar una imagen existente: solo el dueno del reporte.
+      // Si el reporte todavia no existe (reintento de una sincronizacion
+      // pendiente) se permite.
+      allow update: if isRegistered() && isImage() && underLimit()
+        && (
+          !firestore.exists(/databases/(default)/documents/reports/$(reportId))
+          || firestore.get(/databases/(default)/documents/reports/$(reportId)).data.userId == request.auth.uid
+        );
+
+      // Eliminar: solo el administrador.
+      allow delete: if isAdmin();
+    }
+
+    // Cualquier otra ruta: denegado.
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}
