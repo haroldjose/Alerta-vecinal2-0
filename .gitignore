@@ -44,3 +44,7 @@ app.*.map.json
 /android/app/profile
 /android/app/release
 functions/oracleJdk-27/
+rules-tests/node_modules/
+firestore-debug.log
+storage-debug.log
+deploy-log.txt
