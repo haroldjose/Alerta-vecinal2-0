@@ -1,0 +1,154 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===== Funciones auxiliares =====
+
+    // Tiene sesion Y un perfil creado por el usuario de seguridad.
+    function isRegistered() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid));
+    }
+
+    function isAdmin() {
+      return isRegistered()
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    function isSecurity() {
+      return isRegistered()
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'security';
+    }
+
+    // location: null o {latitude, longitude, address}
+    function validLocation(l) {
+      return l == null
+        || (l is map
+            && l.keys().hasOnly(['latitude', 'longitude', 'address'])
+            && l.latitude is number && l.latitude >= -90 && l.latitude <= 90
+            && l.longitude is number && l.longitude >= -180 && l.longitude <= 180
+            && (!('address' in l)
+                || l.address == null
+                || (l.address is string && l.address.size() <= 300)));
+    }
+
+    // Esquema completo de un reporte nuevo
+    function validNewReport(d) {
+      return d.keys().hasOnly(['userId', 'userName', 'problemType', 'status',
+                               'title', 'description', 'imageUrl', 'location',
+                               'createdAt', 'updatedAt'])
+        && d.keys().hasAll(['userId', 'userName', 'problemType', 'status',
+                            'title', 'description', 'createdAt', 'updatedAt'])
+        && d.userName is string && d.userName.size() <= 100
+        && d.problemType in ['inseguridad', 'serviciosBasicos', 'contaminacion', 'convivencia']
+        && d.status in ['pendiente', 'enRevision', 'resuelto']
+        && d.title is string && d.title.size() >= 5 && d.title.size() <= 200
+        && d.description is string
+        && d.description.size() >= 10 && d.description.size() <= 3000
+        && (!('imageUrl' in d)
+            || d.imageUrl == null
+            || (d.imageUrl is string && d.imageUrl.size() <= 2000))
+        && (!('location' in d) || validLocation(d.location))
+        && d.createdAt is timestamp
+        && d.updatedAt is timestamp;
+    }
+
+    // Campos que cambian en una actualizacion
+    function changedKeys() {
+      return request.resource.data.diff(resource.data).affectedKeys();
+    }
+
+    // El dueno solo puede cambiar estos campos y con valores validos
+    function ownerEditOk() {
+      return changedKeys().hasOnly(['problemType', 'title', 'description',
+                                    'imageUrl', 'location', 'updatedAt'])
+        && (!changedKeys().hasAny(['problemType'])
+            || request.resource.data.problemType
+                 in ['inseguridad', 'serviciosBasicos', 'contaminacion', 'convivencia'])
+        && (!changedKeys().hasAny(['title'])
+            || (request.resource.data.title is string
+                && request.resource.data.title.size() >= 5
+                && request.resource.data.title.size() <= 200))
+        && (!changedKeys().hasAny(['description'])
+            || (request.resource.data.description is string
+                && request.resource.data.description.size() >= 10
+                && request.resource.data.description.size() <= 3000))
+        && (!changedKeys().hasAny(['imageUrl'])
+            || request.resource.data.imageUrl == null
+            || (request.resource.data.imageUrl is string
+                && request.resource.data.imageUrl.size() <= 2000))
+        && (!changedKeys().hasAny(['location'])
+            || validLocation(request.resource.data.location))
+        && (!changedKeys().hasAny(['updatedAt'])
+            || request.resource.data.updatedAt is timestamp);
+    }
+
+    // El administrador solo puede cambiar el estado de un reporte
+    function adminStatusOk() {
+      return changedKeys().hasOnly(['status', 'updatedAt'])
+        && request.resource.data.status in ['pendiente', 'enRevision', 'resuelto']
+        && (!changedKeys().hasAny(['updatedAt'])
+            || request.resource.data.updatedAt is timestamp);
+    }
+
+    // ===== users: datos personales (cedula, celular, email, rol, token FCM) =====
+    match /users/{userId} {
+      // Cada usuario lee su propio perfil.
+      allow get: if request.auth != null && request.auth.uid == userId;
+
+      // Administrador y seguridad leen y listan perfiles
+      // (Usuarios Activos / Directorio de Usuarios / registro).
+      allow get, list: if isAdmin() || isSecurity();
+
+      // Solo el usuario de seguridad crea perfiles y asigna el rol.
+      allow create: if isSecurity()
+        && request.resource.data.keys().hasOnly(['name', 'email', 'role', 'cedula',
+                                                 'username', 'celular', 'cargo',
+                                                 'profileImage', 'createdAt',
+                                                 'notificationPreferences','createdBy'])
+        && request.resource.data.role in ['vecino', 'admin', 'security']
+        && request.resource.data.name is string
+        && request.resource.data.email is string
+        && request.resource.data.username is string
+        && request.resource.data.createdAt is timestamp
+        && request.resource.data.createdBy == request.auth.uid;
+
+      // El usuario solo cambia sus campos de uso (nunca el rol ni su identidad).
+      allow update: if request.auth != null && request.auth.uid == userId
+        && request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['fcmToken', 'tokenUpdatedAt', 'notificationPreferences',
+                       'lastActive', 'profileImage']);
+
+      allow delete: if false;
+    }
+
+    // ===== reports =====
+    match /reports/{reportId} {
+      // Cualquier usuario registrado lee los reportes.
+      allow read: if isRegistered();
+
+      // Crear: a nombre propio y siempre como "pendiente".
+      allow create: if isRegistered()
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.status == 'pendiente'
+        && validNewReport(request.resource.data);
+
+      // Editar: el dueno cambia el contenido; el administrador solo el estado.
+      allow update: if isRegistered() && (
+        (resource.data.userId == request.auth.uid && ownerEditOk())
+        || (isAdmin() && adminStatusOk())
+      );
+
+      // Eliminar: solo el administrador.
+      allow delete: if isAdmin();
+    }
+
+    // ===== notifications: cerrada para los clientes =====
+    // Las notificaciones las envia la Cloud Function al crearse un reporte.
+    match /notifications/{notificationId} {
+      allow read, write: if false;
+    }
+
+    // Cualquier otra coleccion: denegado (comportamiento por defecto).
+  }
+}
