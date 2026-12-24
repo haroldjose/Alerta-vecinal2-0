@@ -17,6 +17,7 @@
  * Uso:
  *   node run_tests.js hf
  *   node run_tests.js hf --only=offensive,type,duplicates --delay=300
+ *   node run_tests.js hf --only=duplicates --dataset=dataset_evaluacion.json --delay=0
  *   node run_tests.js functions
  *
  * Requiere Node 18 o superior (usa fetch). No necesita instalar paquetes.
@@ -418,9 +419,13 @@ async function getIdToken() {
   if (!FIREBASE_API_KEY || !TEST_EMAIL || !TEST_PASSWORD) {
     throw new Error('Define ID_TOKEN, o bien FIREBASE_API_KEY, TEST_EMAIL y TEST_PASSWORD.');
   }
+  // Si la clave está restringida a una app Android, la solicitud debe identificarla.
+  const headers = { 'Content-Type': 'application/json' };
+  if (process.env.ANDROID_PACKAGE) headers['X-Android-Package'] = process.env.ANDROID_PACKAGE;
+  if (process.env.ANDROID_CERT) headers['X-Android-Cert'] = process.env.ANDROID_CERT;
   const res = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${FIREBASE_API_KEY}`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers,
     body: JSON.stringify({ email: TEST_EMAIL, password: TEST_PASSWORD, returnSecureToken: true }),
   });
   const data = await res.json();
@@ -520,7 +525,11 @@ async function main() {
     console.error('Uso: node run_tests.js hf|functions [--only=offensive,type,duplicates] [--delay=250]');
     process.exit(1);
   }
-  const ds = JSON.parse(fs.readFileSync(path.join(__dirname, 'dataset.json'), 'utf8'));
+  const DATASET_FILE = opt('dataset', 'dataset.json');
+  const ds = JSON.parse(fs.readFileSync(path.join(__dirname, DATASET_FILE), 'utf8'));
+  ds.problemType = ds.problemType || [];
+  ds.offensive = ds.offensive || [];
+  ds.duplicates = ds.duplicates || [];
   const started = new Date();
   const sections = [];
   const results = {};
@@ -565,6 +574,7 @@ async function main() {
     mode === 'hf'
       ? `Modelos: ${Object.entries(MODELS).map(([k, v]) => `${k}: ${v}`).join('; ')}`
       : `Funciones: ${FUNCTIONS_BASE}`,
+    `Conjunto de datos: ${DATASET_FILE}`,
     `Muestras: ${ds.problemType.length} de tipo, ${ds.offensive.length} de lenguaje y ${ds.duplicates.length} pares de duplicados.`,
     '',
     '## Pruebas de API: estado y latencia',
