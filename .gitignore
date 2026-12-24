@@ -48,3 +48,13 @@ rules-tests/node_modules/
 firestore-debug.log
 storage-debug.log
 deploy-log.txt
+reportes_export.json
+# Datos de reportes reales y claves de anotación (no subir)
+reportes_export.json
+pares_para_anotar.csv
+clave_pares.json
+.env
+*.env
+key.properties
+*.jks
+*.keystore

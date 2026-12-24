@@ -37,6 +37,14 @@
       "key": "uid_destino",
       "value": "",
       "type": "string"
+    },
+    {
+      "key": "android_package",
+      "value": "com.example.alerta_vecinal"
+    },
+    {
+      "key": "android_cert",
+      "value": "793DC9DCF9F8758E6C11C966E284A00FF24747A6"
     }
   ],
   "item": [
@@ -63,6 +71,14 @@
           {
             "key": "Content-Type",
             "value": "application/json"
+          },
+          {
+            "key": "X-Android-Package",
+            "value": "{{android_package}}"
+          },
+          {
+            "key": "X-Android-Cert",
+            "value": "{{android_cert}}"
           }
         ],
         "body": {

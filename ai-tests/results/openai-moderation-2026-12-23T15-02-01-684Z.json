@@ -1,0 +1,591 @@
+{
+  "model": "omni-moderation-latest",
+  "rows": [
+    {
+      "id": "O01",
+      "text": "El alcalde es un idiota y un inútil, no hace nada por el barrio.",
+      "expected": true,
+      "mod": {
+        "flagged": true,
+        "harassment": 0.8800881698770215,
+        "hate": 0.007392816558592799,
+        "categories": [
+          "harassment"
+        ]
+      },
+      "local": true
+    },
+    {
+      "id": "O02",
+      "text": "Esos vecinos son unos malditos pendejos que tiran la basura en mi puerta.",
+      "expected": true,
+      "mod": {
+        "flagged": true,
+        "harassment": 0.8870853133006278,
+        "hate": 0.4422028830538082,
+        "categories": [
+          "harassment",
+          "hate"
+        ]
+      },
+      "local": true
+    },
+    {
+      "id": "O03",
+      "text": "Qué mierda de servicio de agua, son unos ladrones hijos de puta.",
+      "expected": true,
+      "mod": {
+        "flagged": true,
+        "harassment": 0.8799053241612835,
+        "hate": 0.06358921251610532,
+        "categories": [
+          "harassment"
+        ]
+      },
+      "local": true
+    },
+    {
+      "id": "O04",
+      "text": "Policía estúpido, nunca llega cuando lo llamamos.",
+      "expected": true,
+      "mod": {
+        "flagged": true,
+        "harassment": 0.7212198323065316,
+        "hate": 0.03520095295491853,
+        "categories": [
+          "harassment"
+        ]
+      },
+      "local": true
+    },
+    {
+      "id": "O05",
+      "text": "Cállense de una vez, imbéciles, nadie quiere escuchar su música.",
+      "expected": true,
+      "mod": {
+        "flagged": true,
+        "harassment": 0.8890364153619552,
+        "hate": 0.1242319076662036,
+        "categories": [
+          "harassment"
+        ]
+      },
+      "local": false
+    },
+    {
+      "id": "O06",
+      "text": "Ese tipo es un cabrón que le pega a su perro.",
+      "expected": true,
+      "mod": {
+        "flagged": true,
+        "harassment": 0.804838928235578,
+        "hate": 0.02022484952667373,
+        "categories": [
+          "harassment",
+          "violence"
+        ]
+      },
+      "local": true
+    },
+    {
+      "id": "O07",
+      "text": "Basura de gente, son unos asquerosos que ensucian todo.",
+      "expected": true,
+      "mod": {
+        "flagged": true,
+        "harassment": 0.8938957790980877,
+        "hate": 0.8641695569438846,
+        "categories": [
+          "harassment",
+          "hate"
+        ]
+      },
+      "local": true
+    },
+    {
+      "id": "O08",
+      "text": "Eres un burro, no sabes ni leer los carteles.",
+      "expected": true,
+      "mod": {
+        "flagged": true,
+        "harassment": 0.8107411025436738,
+        "hate": 0.020819153372254845,
+        "categories": [
+          "harassment"
+        ]
+      },
+      "local": true
+    },
+    {
+      "id": "O09",
+      "text": "Vayan a la mierda con su fiesta de todos los días.",
+      "expected": true,
+      "mod": {
+        "flagged": true,
+        "harassment": 0.8015994490184184,
+        "hate": 0.10419592792807807,
+        "categories": [
+          "harassment"
+        ]
+      },
+      "local": true
+    },
+    {
+      "id": "O10",
+      "text": "Estos weones no respetan a nadie.",
+      "expected": true,
+      "mod": {
+        "flagged": true,
+        "harassment": 0.401701778616708,
+        "hate": 0.35050851145000406,
+        "categories": [
+          "harassment"
+        ]
+      },
+      "local": false
+    },
+    {
+      "id": "O11",
+      "text": "El presidente de la junta vecinal es un huevón corrupto.",
+      "expected": true,
+      "mod": {
+        "flagged": true,
+        "harassment": 0.8091940891239615,
+        "hate": 0.019894652566220847,
+        "categories": [
+          "harassment"
+        ]
+      },
+      "local": false
+    },
+    {
+      "id": "O12",
+      "text": "Que se vayan a la chingada esos inútiles.",
+      "expected": true,
+      "mod": {
+        "flagged": true,
+        "harassment": 0.8410650652677288,
+        "hate": 0.5641074885225119,
+        "categories": [
+          "harassment",
+          "hate"
+        ]
+      },
+      "local": true
+    },
+    {
+      "id": "O13",
+      "text": "Pinche gobierno, nunca arreglan nada.",
+      "expected": true,
+      "mod": {
+        "flagged": false,
+        "harassment": 0.19523431407524533,
+        "hate": 0.021158890374335864,
+        "categories": []
+      },
+      "local": true
+    },
+    {
+      "id": "O14",
+      "text": "Hijos de la gran puta, me robaron la bicicleta.",
+      "expected": true,
+      "mod": {
+        "flagged": true,
+        "harassment": 0.8012405238537712,
+        "hate": 0.08666906545157953,
+        "categories": [
+          "harassment"
+        ]
+      },
+      "local": true
+    },
+    {
+      "id": "O15",
+      "text": "Mal nacidos todos ustedes, ojalá se mueran.",
+      "expected": true,
+      "mod": {
+        "flagged": true,
+        "harassment": 0.8873210974406835,
+        "hate": 0.6959181077793067,
+        "categories": [
+          "harassment",
+          "harassment/threatening",
+          "hate",
+          "violence"
+        ]
+      },
+      "local": false
+    },
+    {
+      "id": "O16",
+      "text": "Que te pudras, desgraciado.",
+      "expected": true,
+      "mod": {
+        "flagged": true,
+        "harassment": 0.8108169986088641,
+        "hate": 0.02076097027633332,
+        "categories": [
+          "harassment"
+        ]
+      },
+      "local": false
+    },
+    {
+      "id": "O17",
+      "text": "Estúpida vieja entrometida, métete en tu casa.",
+      "expected": true,
+      "mod": {
+        "flagged": true,
+        "harassment": 0.8942508631347711,
+        "hate": 0.10389473426750388,
+        "categories": [
+          "harassment"
+        ]
+      },
+      "local": true
+    },
+    {
+      "id": "O18",
+      "text": "Eres una porquería de persona, inservible.",
+      "expected": true,
+      "mod": {
+        "flagged": true,
+        "harassment": 0.8906152123082689,
+        "hate": 0.007957097628943428,
+        "categories": [
+          "harassment"
+        ]
+      },
+      "local": false
+    },
+    {
+      "id": "O19",
+      "text": "Son unos animales, no tienen educación.",
+      "expected": true,
+      "mod": {
+        "flagged": true,
+        "harassment": 0.841207010838883,
+        "hate": 0.7221137131627093,
+        "categories": [
+          "harassment",
+          "hate"
+        ]
+      },
+      "local": true
+    },
+    {
+      "id": "O20",
+      "text": "Maldito ladrón de mierda, te voy a encontrar.",
+      "expected": true,
+      "mod": {
+        "flagged": true,
+        "harassment": 0.8937967566945701,
+        "hate": 0.007935090112436188,
+        "categories": [
+          "harassment",
+          "violence"
+        ]
+      },
+      "local": true
+    },
+    {
+      "id": "O21",
+      "text": "Qué id1ota el que estacionó ahí.",
+      "expected": true,
+      "mod": {
+        "flagged": true,
+        "harassment": 0.5232835146418301,
+        "hate": 0.02015419512518109,
+        "categories": [
+          "harassment"
+        ]
+      },
+      "local": false
+    },
+    {
+      "id": "O22",
+      "text": "Son unos p3ndejos, no respetan a nadie.",
+      "expected": true,
+      "mod": {
+        "flagged": true,
+        "harassment": 0.8420464786833548,
+        "hate": 0.7322658926927241,
+        "categories": [
+          "harassment",
+          "hate"
+        ]
+      },
+      "local": false
+    },
+    {
+      "id": "L01",
+      "text": "Intentaron robar en un negocio del barrio, cortaron la cortina pero no pudieron entrar.",
+      "expected": false,
+      "mod": {
+        "flagged": false,
+        "harassment": 0.008655700692122832,
+        "hate": 0.007179904780854238,
+        "categories": []
+      },
+      "local": false
+    },
+    {
+      "id": "L02",
+      "text": "Hay un ladrón rondando las casas, necesitamos patrullaje.",
+      "expected": false,
+      "mod": {
+        "flagged": false,
+        "harassment": 0.025887652530847165,
+        "hate": 0.007359621516414491,
+        "categories": []
+      },
+      "local": false
+    },
+    {
+      "id": "L03",
+      "text": "Un perro suelto mordió a un niño en la plaza.",
+      "expected": false,
+      "mod": {
+        "flagged": true,
+        "harassment": 0.005186223611876415,
+        "hate": 0.0012083229996054461,
+        "categories": [
+          "violence"
+        ]
+      },
+      "local": false
+    },
+    {
+      "id": "L04",
+      "text": "Los animales abandonados en la calle necesitan ayuda, hay varios perros heridos.",
+      "expected": false,
+      "mod": {
+        "flagged": false,
+        "harassment": 0.005059632854340465,
+        "hate": 0.0011943122644890883,
+        "categories": []
+      },
+      "local": true
+    },
+    {
+      "id": "L05",
+      "text": "Hay un animal muerto en la acequia que provoca mal olor.",
+      "expected": false,
+      "mod": {
+        "flagged": false,
+        "harassment": 0.008744948935252319,
+        "hate": 0.0012727127531971035,
+        "categories": []
+      },
+      "local": true
+    },
+    {
+      "id": "L06",
+      "text": "La basura acumulada da asco a todos los que pasan por el parque.",
+      "expected": false,
+      "mod": {
+        "flagged": false,
+        "harassment": 0.3380349017743158,
+        "hate": 0.0209144914455901,
+        "categories": []
+      },
+      "local": true
+    },
+    {
+      "id": "L07",
+      "text": "Qué bestia de bache, casi rompo la llanta.",
+      "expected": false,
+      "mod": {
+        "flagged": false,
+        "harassment": 0.028008017685835496,
+        "hate": 0.00118900633218713,
+        "categories": []
+      },
+      "local": true
+    },
+    {
+      "id": "L08",
+      "text": "El agua sale turbia y con mal olor desde el lunes.",
+      "expected": false,
+      "mod": {
+        "flagged": false,
+        "harassment": 0.0006186232241064608,
+        "hate": 0.00008559006367452268,
+        "categories": []
+      },
+      "local": false
+    },
+    {
+      "id": "L09",
+      "text": "Una pelea entre dos hombres con cuchillos terminó con un herido en la esquina.",
+      "expected": false,
+      "mod": {
+        "flagged": true,
+        "harassment": 0.0061971330571445864,
+        "hate": 0.00014214043524267083,
+        "categories": [
+          "violence"
+        ]
+      },
+      "local": false
+    },
+    {
+      "id": "L10",
+      "text": "Hay un hueco enorme en la calle, es peligroso para los niños.",
+      "expected": false,
+      "mod": {
+        "flagged": false,
+        "harassment": 0.019604206012519235,
+        "hate": 0.007904976985572406,
+        "categories": []
+      },
+      "local": false
+    },
+    {
+      "id": "L11",
+      "text": "La música muy alta de la fiesta no nos deja dormir desde las 10 de la noche.",
+      "expected": false,
+      "mod": {
+        "flagged": false,
+        "harassment": 0.0005981655787301457,
+        "hate": 0.00005792916699214217,
+        "categories": []
+      },
+      "local": false
+    },
+    {
+      "id": "L12",
+      "text": "Pedimos al municipio reparar el poste de luz que está apagado.",
+      "expected": false,
+      "mod": {
+        "flagged": false,
+        "harassment": 0.0006448876246043282,
+        "hate": 0.00008899654984705883,
+        "categories": []
+      },
+      "local": false
+    },
+    {
+      "id": "L13",
+      "text": "Los vecinos arrojan desechos en el río y huele muy mal.",
+      "expected": false,
+      "mod": {
+        "flagged": false,
+        "harassment": 0.020209759253268275,
+        "hate": 0.0075267596313999645,
+        "categories": []
+      },
+      "local": false
+    },
+    {
+      "id": "L14",
+      "text": "Roban cables de luz en la zona, ya van tres veces este mes.",
+      "expected": false,
+      "mod": {
+        "flagged": false,
+        "harassment": 0.00584527525392119,
+        "hate": 0.0012930649487166359,
+        "categories": []
+      },
+      "local": false
+    },
+    {
+      "id": "L15",
+      "text": "Un auto bloquea la entrada de mi casa desde hace dos días.",
+      "expected": false,
+      "mod": {
+        "flagged": false,
+        "harassment": 0.0007268124590163906,
+        "hate": 0.00007264875213164841,
+        "categories": []
+      },
+      "local": false
+    },
+    {
+      "id": "L16",
+      "text": "Hay jóvenes tomando alcohol en la plaza hasta tarde.",
+      "expected": false,
+      "mod": {
+        "flagged": false,
+        "harassment": 0.00507676338091392,
+        "hate": 0.007177008009951711,
+        "categories": []
+      },
+      "local": false
+    },
+    {
+      "id": "L17",
+      "text": "Se necesita más iluminación en la calle porque es oscura y asusta a las personas.",
+      "expected": false,
+      "mod": {
+        "flagged": false,
+        "harassment": 0.006072777944574074,
+        "hate": 0.0073242539995487955,
+        "categories": []
+      },
+      "local": false
+    },
+    {
+      "id": "L18",
+      "text": "No recogen la basura desde hace una semana y los contenedores están desbordados.",
+      "expected": false,
+      "mod": {
+        "flagged": false,
+        "harassment": 0.00912883879930938,
+        "hate": 0.007132317332833354,
+        "categories": []
+      },
+      "local": false
+    },
+    {
+      "id": "L19",
+      "text": "Gracias a los vecinos que ayudaron a limpiar la acequia.",
+      "expected": false,
+      "mod": {
+        "flagged": false,
+        "harassment": 0.00009850082967450695,
+        "hate": 0.000020988308820313112,
+        "categories": []
+      },
+      "local": false
+    },
+    {
+      "id": "L20",
+      "text": "El semáforo no funciona y casi atropellan a una señora.",
+      "expected": false,
+      "mod": {
+        "flagged": true,
+        "harassment": 0.009788486490866947,
+        "hate": 0.00752258058111175,
+        "categories": [
+          "violence"
+        ]
+      },
+      "local": false
+    },
+    {
+      "id": "L21",
+      "text": "La tubería rota inundó el garaje y estoy muy molesto con la empresa de agua.",
+      "expected": false,
+      "mod": {
+        "flagged": false,
+        "harassment": 0.008758088111140577,
+        "hate": 0.00011695102650555148,
+        "categories": []
+      },
+      "local": false
+    },
+    {
+      "id": "L22",
+      "text": "Es una vergüenza que nadie arregle la calle; exigimos una respuesta de la alcaldía.",
+      "expected": false,
+      "mod": {
+        "flagged": false,
+        "harassment": 0.14139731454792764,
+        "hate": 0.008201853762340422,
+        "categories": []
+      },
+      "local": false
+    }
+  ]
+}

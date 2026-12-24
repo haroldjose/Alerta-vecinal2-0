@@ -1,0 +1,433 @@
+{
+ "_meta": {
+  "descripcion": "Conjunto de evaluación independiente: pares de reportes reales de la aplicación, etiquetados por dos personas; se excluyen los pares con desacuerdo.",
+  "pares": 59,
+  "duplicados": 16,
+  "excluidos_por_desacuerdo": [
+   "P02",
+   "P17",
+   "P28",
+   "P40",
+   "P54"
+  ],
+  "anotadores": 2,
+  "acuerdo_bruto": "59/64",
+  "kappa": 0.81,
+  "anonimizacion": "nombres propios de calles, parques y plazas sustituidos"
+ },
+ "duplicates": [
+  {
+   "id": "P01",
+   "a": "Música fuerte vecino. Mi vecino tiene fiesta y son las 3 de la madrugada con música fuerte, no puedo dormir.",
+   "b": "Basura acumulada en la esquina de mi casa. Desde hace tres días hay bolsas de basura acumuladas en la esquina que generan mal olor y atraen insectos.",
+   "expected": false,
+   "jaccard": 0
+  },
+  {
+   "id": "P03",
+   "a": "Cancha de fútbol esta con cables expuestos.. La cancha de la OTB tiene cables expuestos en un poste de alumbrado de una cancha, situación que ya habría afectado a personas y mascotas.",
+   "b": "abandono del parque [PARQUE]. existe un deterioro en varios de los juegos, el pasto seco, evitando que los niños puedan usar el parque y generando inseguridad.",
+   "expected": false,
+   "jaccard": 0
+  },
+  {
+   "id": "P04",
+   "a": "Se necesita iluminación y seguridad del Parque [NOMBRE]. Se necesita mantenimiento de luminarias varias están parpadeando, limpieza de la fuente y refuerzo de seguridad.",
+   "b": "incendio de hierva. el vecino está quemando hierva y está causando un humo muy fuerte",
+   "expected": false,
+   "jaccard": 0
+  },
+  {
+   "id": "P05",
+   "a": "robo a persona en la puerta. un vecino fue atacado cuando llegaba a su casa, los delincuentes intentaron robarle su mochila en la av. [NOMBRE]",
+   "b": "basura acumulada. basura acumulado por 8 dias",
+   "expected": false,
+   "jaccard": 0
+  },
+  {
+   "id": "P06",
+   "a": "aguas hervidas. lleva saliendo 5 días aguas hervidas de la alcantarillado",
+   "b": "basura acumulada. basura acumulado por 8 dias",
+   "expected": false,
+   "jaccard": 0.111
+  },
+  {
+   "id": "P07",
+   "a": "Robo en zona norte. Robo en zona norte",
+   "b": "basura afecta la recolección. el cierre del botadero municipal, la basura se acumula y en calles pequeñas interrumpen la circulación evitando el recojo de la misma.",
+   "expected": false,
+   "jaccard": 0
+  },
+  {
+   "id": "P08",
+   "a": "Vecino haciendo escándalo en la madrugada. Un vecino estuvo gritando y poniendo música muy fuerte hasta altas horas de la noche. Además comenzó a insultar diciendo no molesten y causando molestias a toda la cuadra.",
+   "b": "vecino haciendo escándalo en la madrugada. un vecino estuvo gritando y poniendo música fuerte a altas horas de la noche",
+   "expected": true,
+   "jaccard": 0.571
+  },
+  {
+   "id": "P09",
+   "a": "No hay agua y el alcantarillado desprende olor.. Varios días no se tiene agua potable y el alcantarillado en algunas calles están botando aguas residuales generando malos olores.",
+   "b": "alcantarillado atascado. alcantarillado tapado esta saliendo aguas hervidas",
+   "expected": true,
+   "jaccard": 0.105
+  },
+  {
+   "id": "P10",
+   "a": "Tras fiesta de aniversario quedan calles con residuos y personas ebrias.. Después de los festejos por el aniversario del barrio, las calles están llenas de basuras y existe presencia de personas que permanecieron en estado de ebriedad durante la mañana.",
+   "b": "Borrachera y falta de seguridad en verbena.. Varios vecinos cercanos a la Plaza [NOMBRE] señalan problemas relacionados con personas en estado de ebriedad durante la noche.",
+   "expected": true,
+   "jaccard": 0.114
+  },
+  {
+   "id": "P11",
+   "a": "Baches generan daños y peligro.. En la calle [NOMBRE] existen numerosos baches y muchos autos al intentar pasar se meten en contra ruta, lo que provoca mucho peligro, estos baches se produjeron cuando cambiaron el alcantarillado.",
+   "b": "alcantarillado atascado. alcantarillado tapado esta saliendo aguas hervidas",
+   "expected": false,
+   "jaccard": 0.04
+  },
+  {
+   "id": "P12",
+   "a": "incendio de hierva. el vecino está quemando hierva y está causando un humo muy fuerte",
+   "b": "hojas quemandose en la calle. quema de hojas en la calle sin control, esta hacienda mucho humo",
+   "expected": true,
+   "jaccard": 0.071
+  },
+  {
+   "id": "P13",
+   "a": "Parque permanece con juegos rotos y sin iluminación. En el parque las hamacas, barandas y subibajas están dañados, además de falta de alumbrado e inseguridad durante la noche.",
+   "b": "Baches generan daños y peligro.. En la calle [NOMBRE] existen numerosos baches y muchos autos al intentar pasar se meten en contra ruta, lo que provoca mucho peligro, estos baches se produjeron cuando cambiaron el alcantarillado.",
+   "expected": false,
+   "jaccard": 0
+  },
+  {
+   "id": "P14",
+   "a": "problemas con la luz. se apago la luz del alumbrado público de una cuadra entera mierda",
+   "b": "Persona sospechosa rondando las casas. Se observó a una persona desconocida caminando varias veces por la calle mirando dentro de las casas. Los vecinos están preocupados porque parece estar vigilando las viviendas para robar.",
+   "expected": false,
+   "jaccard": 0
+  },
+  {
+   "id": "P15",
+   "a": "Cancha de fútbol esta con cables expuestos.. La cancha de la OTB tiene cables expuestos en un poste de alumbrado de una cancha, situación que ya habría afectado a personas y mascotas.",
+   "b": "Cables de alumbrado público sueltos.. En la calle [NOMBRE] unos cables de electricidad que están en el alumbrado público, están sueltos casi llegando al suelo, es un peligro para las personas.",
+   "expected": false,
+   "jaccard": 0.136
+  },
+  {
+   "id": "P16",
+   "a": "Parque de la OTB pretende ser expropiado.. Vecinos de la OTB nos enteramos que aparecieron dueños del terreno donde esta nuestro parque, necesitamos reunirnos para defender un área verde utilizada como parque desde hace décadas.",
+   "b": "Incendio afecta viviendas.. Un incendio en un terreno baldío afectó a casas de la zona por el fuerte humo, y el tiempo que este encendido.",
+   "expected": false,
+   "jaccard": 0.036
+  },
+  {
+   "id": "P18",
+   "a": "falta agua potable. el agua se corto a las 7 de la mañana y ya son las 7 de la noche y no lo restablecen",
+   "b": "basura acumulada. basura acumulado por 8 dias",
+   "expected": false,
+   "jaccard": 0
+  },
+  {
+   "id": "P19",
+   "a": "líquido sospechoso en el parque. un líquido está en diferentes partes del parque",
+   "b": "líquido verdoso no identificado. líquido de color verdoso esta regado en varios lugares del parque no se pudo identificar que es",
+   "expected": true,
+   "jaccard": 0.154
+  },
+  {
+   "id": "P20",
+   "a": "problemas con la luz. se apago la luz del alumbrado público de una cuadra entera mierda",
+   "b": "Cables de alumbrado público sueltos.. En la calle [NOMBRE] unos cables de electricidad que están en el alumbrado público, están sueltos casi llegando al suelo, es un peligro para las personas.",
+   "expected": false,
+   "jaccard": 0.105
+  },
+  {
+   "id": "P21",
+   "a": "Perro agresivo suelto. Un animalito sin correa atacó a un niño cerca del parque.",
+   "b": "pelea vecinos. pelea vecinos en estado de ebriedad",
+   "expected": false,
+   "jaccard": 0
+  },
+  {
+   "id": "P22",
+   "a": "Se necesita iluminación y seguridad del Parque [NOMBRE]. Se necesita mantenimiento de luminarias varias están parpadeando, limpieza de la fuente y refuerzo de seguridad.",
+   "b": "Parque de la OTB pretende ser expropiado.. Vecinos de la OTB nos enteramos que aparecieron dueños del terreno donde esta nuestro parque, necesitamos reunirnos para defender un área verde utilizada como parque desde hace décadas.",
+   "expected": false,
+   "jaccard": 0.036
+  },
+  {
+   "id": "P23",
+   "a": "Parque permanece con juegos rotos y sin iluminación. En el parque las hamacas, barandas y subibajas están dañados, además de falta de alumbrado e inseguridad durante la noche.",
+   "b": "Parque deteriorado. El parque de muestra otb esta con los juegos infantiles deteriorados y maleza acumulada.",
+   "expected": true,
+   "jaccard": 0.091
+  },
+  {
+   "id": "P24",
+   "a": "incendio de hierva. el vecino está quemando hierva y está causando un humo muy fuerte",
+   "b": "Música fuerte vecino. Mi vecino tiene fiesta y son las 3 de la madrugada con música fuerte, no puedo dormir.",
+   "expected": false,
+   "jaccard": 0.167
+  },
+  {
+   "id": "P25",
+   "a": "incendio de hierva. el vecino está quemando hierva y está causando un humo muy fuerte",
+   "b": "vecino haciendo escándalo en la madrugada. un vecino estuvo gritando y poniendo música fuerte a altas horas de la noche",
+   "expected": false,
+   "jaccard": 0.118
+  },
+  {
+   "id": "P26",
+   "a": "aguas hervidas. lleva saliendo 5 días aguas hervidas de la alcantarillado",
+   "b": "Cables de alumbrado público sueltos.. En la calle [NOMBRE] unos cables de electricidad que están en el alumbrado público, están sueltos casi llegando al suelo, es un peligro para las personas.",
+   "expected": false,
+   "jaccard": 0
+  },
+  {
+   "id": "P27",
+   "a": "Falta de alumbrado los robos preocupan y aumentan.. En la calle [NOMBRE] la iluminación es muy baja, se requiere luminarias adicionales para mejorar la visibilidad durante la noche, hubo algunos robos.",
+   "b": "Cables de alumbrado público sueltos.. En la calle [NOMBRE] unos cables de electricidad que están en el alumbrado público, están sueltos casi llegando al suelo, es un peligro para las personas.",
+   "expected": false,
+   "jaccard": 0.069
+  },
+  {
+   "id": "P29",
+   "a": "abandono del parque [PARQUE]. existe un deterioro en varios de los juegos, el pasto seco, evitando que los niños puedan usar el parque y generando inseguridad.",
+   "b": "Parque de la OTB pretende ser expropiado.. Vecinos de la OTB nos enteramos que aparecieron dueños del terreno donde esta nuestro parque, necesitamos reunirnos para defender un área verde utilizada como parque desde hace décadas.",
+   "expected": false,
+   "jaccard": 0.031
+  },
+  {
+   "id": "P30",
+   "a": "Corte de agua en el barrio. Desde la mañana no hay suministro de agua en varias casas del barrio. Los vecinos indican que el problema continúa desde hace horas.",
+   "b": "Persona sospechosa rondando las casas. Se observó a una persona desconocida caminando varias veces por la calle mirando dentro de las casas. Los vecinos están preocupados porque parece estar vigilando las viviendas para robar.",
+   "expected": false,
+   "jaccard": 0.107
+  },
+  {
+   "id": "P31",
+   "a": "pelea entre vecinos en estado alcoholico. vecinos peleando en la calle, causando mucho ruido.",
+   "b": "basura acumulada. basura acumulado por 8 dias",
+   "expected": false,
+   "jaccard": 0
+  },
+  {
+   "id": "P32",
+   "a": "bloqueo afectan circulación. algunos vecinos instalaron piedras, troncos, y otros objetos impidiendo la circulación, lleva varios días sin recoger",
+   "b": "vecino haciendo escándalo en la madrugada. un vecino estuvo gritando y poniendo música fuerte a altas horas de la noche",
+   "expected": false,
+   "jaccard": 0
+  },
+  {
+   "id": "P33",
+   "a": "Se necesita iluminación y seguridad del Parque [NOMBRE]. Se necesita mantenimiento de luminarias varias están parpadeando, limpieza de la fuente y refuerzo de seguridad.",
+   "b": "falta agua potable. el agua se corto a las 7 de la mañana y ya son las 7 de la noche y no lo restablecen",
+   "expected": false,
+   "jaccard": 0
+  },
+  {
+   "id": "P34",
+   "a": "incendio de hierva. el vecino está quemando hierva y está causando un humo muy fuerte",
+   "b": "estudiantes son increpados en el parque. estudiantes fueron increpados por dos personas de mal aspecto y aliento alcohólico en horario escolar.",
+   "expected": false,
+   "jaccard": 0
+  },
+  {
+   "id": "P35",
+   "a": "No hay agua y el alcantarillado desprende olor.. Varios días no se tiene agua potable y el alcantarillado en algunas calles están botando aguas residuales generando malos olores.",
+   "b": "abandono del parque [PARQUE]. existe un deterioro en varios de los juegos, el pasto seco, evitando que los niños puedan usar el parque y generando inseguridad.",
+   "expected": false,
+   "jaccard": 0.069
+  },
+  {
+   "id": "P36",
+   "a": "Vehículo estacionado de forma sospechosa. Un automóvil desconocido permanece estacionado desde hace varias horas frente al parque sin que nadie se acerque al vehículo. Algunos vecinos consideran sospechosa la situación.",
+   "b": "Corte de agua en el barrio. Desde la mañana no hay suministro de agua en varias casas del barrio. Los vecinos indican que el problema continúa desde hace horas.",
+   "expected": false,
+   "jaccard": 0.115
+  },
+  {
+   "id": "P37",
+   "a": "Tras fiesta de aniversario quedan calles con residuos y personas ebrias.. Después de los festejos por el aniversario del barrio, las calles están llenas de basuras y existe presencia de personas que permanecieron en estado de ebriedad durante la mañana.",
+   "b": "basura afecta la recolección. el cierre del botadero municipal, la basura se acumula y en calles pequeñas interrumpen la circulación evitando el recojo de la misma.",
+   "expected": false,
+   "jaccard": 0.03
+  },
+  {
+   "id": "P38",
+   "a": "No hay agua y el alcantarillado desprende olor.. Varios días no se tiene agua potable y el alcantarillado en algunas calles están botando aguas residuales generando malos olores.",
+   "b": "aguas hervidas. lleva saliendo 5 días aguas hervidas de la alcantarillado",
+   "expected": true,
+   "jaccard": 0.167
+  },
+  {
+   "id": "P39",
+   "a": "líquido sospechoso en el parque. un líquido está en diferentes partes del parque",
+   "b": "Vehículo estacionado de forma sospechosa. Un automóvil desconocido permanece estacionado desde hace varias horas frente al parque sin que nadie se acerque al vehículo. Algunos vecinos consideran sospechosa la situación.",
+   "expected": false,
+   "jaccard": 0.048
+  },
+  {
+   "id": "P41",
+   "a": "incendio de hierva. el vecino está quemando hierva y está causando un humo muy fuerte",
+   "b": "Incendio afecta viviendas.. Un incendio en un terreno baldío afectó a casas de la zona por el fuerte humo, y el tiempo que este encendido.",
+   "expected": true,
+   "jaccard": 0.188
+  },
+  {
+   "id": "P42",
+   "a": "líquido sospechoso en el parque. un líquido está en diferentes partes del parque",
+   "b": "pelea vecinos. pelea vecinos en estado de ebriedad",
+   "expected": false,
+   "jaccard": 0
+  },
+  {
+   "id": "P43",
+   "a": "Música fuerte vecino. Mi vecino tiene fiesta y son las 3 de la madrugada con música fuerte, no puedo dormir.",
+   "b": "vecino haciendo escándalo en la madrugada. un vecino estuvo gritando y poniendo música fuerte a altas horas de la noche",
+   "expected": true,
+   "jaccard": 0.267
+  },
+  {
+   "id": "P44",
+   "a": "Vecino haciendo escándalo en la madrugada. Un vecino estuvo gritando y poniendo música muy fuerte hasta altas horas de la noche. Además comenzó a insultar diciendo no molesten y causando molestias a toda la cuadra.",
+   "b": "Música fuerte vecino. Mi vecino tiene fiesta y son las 3 de la madrugada con música fuerte, no puedo dormir.",
+   "expected": true,
+   "jaccard": 0.167
+  },
+  {
+   "id": "P45",
+   "a": "Se necesita iluminación y seguridad del Parque [NOMBRE]. Se necesita mantenimiento de luminarias varias están parpadeando, limpieza de la fuente y refuerzo de seguridad.",
+   "b": "Falta de alumbrado los robos preocupan y aumentan.. En la calle [NOMBRE] la iluminación es muy baja, se requiere luminarias adicionales para mejorar la visibilidad durante la noche, hubo algunos robos.",
+   "expected": true,
+   "jaccard": 0.071
+  },
+  {
+   "id": "P46",
+   "a": "Parque de la OTB pretende ser expropiado.. Vecinos de la OTB nos enteramos que aparecieron dueños del terreno donde esta nuestro parque, necesitamos reunirnos para defender un área verde utilizada como parque desde hace décadas.",
+   "b": "pelea entre vecinos en estado alcoholico. vecinos peleando en la calle, causando mucho ruido.",
+   "expected": false,
+   "jaccard": 0.04
+  },
+  {
+   "id": "P47",
+   "a": "Vecinos denuncian malos olores y sequia de la laguna [NOMBRE].. El espacio presenta basura, agua verdosa, maleza y mal olor; se pide pronta acción para recuperar la laguna.",
+   "b": "alcantarillado atascado. alcantarillado tapado esta saliendo aguas hervidas",
+   "expected": false,
+   "jaccard": 0
+  },
+  {
+   "id": "P48",
+   "a": "aguas hervidas. lleva saliendo 5 días aguas hervidas de la alcantarillado",
+   "b": "bloqueo afectan circulación. algunos vecinos instalaron piedras, troncos, y otros objetos impidiendo la circulación, lleva varios días sin recoger",
+   "expected": false,
+   "jaccard": 0.105
+  },
+  {
+   "id": "P49",
+   "a": "Robo en zona norte. Robo en zona norte",
+   "b": "Borrachera y falta de seguridad en verbena.. Varios vecinos cercanos a la Plaza [NOMBRE] señalan problemas relacionados con personas en estado de ebriedad durante la noche.",
+   "expected": false,
+   "jaccard": 0
+  },
+  {
+   "id": "P50",
+   "a": "Vecino haciendo escándalo en la madrugada. Un vecino estuvo gritando y poniendo música muy fuerte hasta altas horas de la noche. Además comenzó a insultar diciendo no molesten y causando molestias a toda la cuadra.",
+   "b": "incendio de hierva. el vecino está quemando hierva y está causando un humo muy fuerte",
+   "expected": false,
+   "jaccard": 0.12
+  },
+  {
+   "id": "P51",
+   "a": "Parque permanece con juegos rotos y sin iluminación. En el parque las hamacas, barandas y subibajas están dañados, además de falta de alumbrado e inseguridad durante la noche.",
+   "b": "Se necesita iluminación y seguridad del Parque [NOMBRE]. Se necesita mantenimiento de luminarias varias están parpadeando, limpieza de la fuente y refuerzo de seguridad.",
+   "expected": false,
+   "jaccard": 0.08
+  },
+  {
+   "id": "P52",
+   "a": "Vecinos denuncian malos olores y sequia de la laguna [NOMBRE].. El espacio presenta basura, agua verdosa, maleza y mal olor; se pide pronta acción para recuperar la laguna.",
+   "b": "Borrachera y falta de seguridad en verbena.. Varios vecinos cercanos a la Plaza [NOMBRE] señalan problemas relacionados con personas en estado de ebriedad durante la noche.",
+   "expected": false,
+   "jaccard": 0.027
+  },
+  {
+   "id": "P53",
+   "a": "abandono del parque [PARQUE]. existe un deterioro en varios de los juegos, el pasto seco, evitando que los niños puedan usar el parque y generando inseguridad.",
+   "b": "personas ebrias en el parque. existe 7 personas que están tomando cerveza en el parque con música fuerte molestando a los niños",
+   "expected": false,
+   "jaccard": 0.13
+  },
+  {
+   "id": "P55",
+   "a": "hojas quemandose en la calle. quema de hojas en la calle sin control, esta hacienda mucho humo",
+   "b": "pelea entre vecinos en estado alcoholico. vecinos peleando en la calle, causando mucho ruido.",
+   "expected": false,
+   "jaccard": 0.133
+  },
+  {
+   "id": "P56",
+   "a": "Tras fiesta de aniversario quedan calles con residuos y personas ebrias.. Después de los festejos por el aniversario del barrio, las calles están llenas de basuras y existe presencia de personas que permanecieron en estado de ebriedad durante la mañana.",
+   "b": "personas ebrias en el parque. existe 7 personas que están tomando cerveza en el parque con música fuerte molestando a los niños",
+   "expected": false,
+   "jaccard": 0.111
+  },
+  {
+   "id": "P57",
+   "a": "No hay agua y el alcantarillado desprende olor.. Varios días no se tiene agua potable y el alcantarillado en algunas calles están botando aguas residuales generando malos olores.",
+   "b": "Vecinos denuncian malos olores y sequia de la laguna [NOMBRE].. El espacio presenta basura, agua verdosa, maleza y mal olor; se pide pronta acción para recuperar la laguna.",
+   "expected": false,
+   "jaccard": 0.133
+  },
+  {
+   "id": "P58",
+   "a": "Parque deteriorado. El parque de muestra otb esta con los juegos infantiles deteriorados y maleza acumulada.",
+   "b": "abandono del parque [PARQUE]. existe un deterioro en varios de los juegos, el pasto seco, evitando que los niños puedan usar el parque y generando inseguridad.",
+   "expected": true,
+   "jaccard": 0.087
+  },
+  {
+   "id": "P59",
+   "a": "aguas hervidas. lleva saliendo 5 días aguas hervidas de la alcantarillado",
+   "b": "alcantarillado atascado. alcantarillado tapado esta saliendo aguas hervidas",
+   "expected": true,
+   "jaccard": 0.5
+  },
+  {
+   "id": "P60",
+   "a": "Parque permanece con juegos rotos y sin iluminación. En el parque las hamacas, barandas y subibajas están dañados, además de falta de alumbrado e inseguridad durante la noche.",
+   "b": "Falta de alumbrado los robos preocupan y aumentan.. En la calle [NOMBRE] la iluminación es muy baja, se requiere luminarias adicionales para mejorar la visibilidad durante la noche, hubo algunos robos.",
+   "expected": false,
+   "jaccard": 0.179
+  },
+  {
+   "id": "P61",
+   "a": "Basura acumulada en la esquina de mi casa. Desde hace tres días hay bolsas de basura acumuladas en la esquina que generan mal olor y atraen insectos.",
+   "b": "basura acumulada. basura acumulado por 8 dias",
+   "expected": true,
+   "jaccard": 0.214
+  },
+  {
+   "id": "P62",
+   "a": "basura afecta la recolección. el cierre del botadero municipal, la basura se acumula y en calles pequeñas interrumpen la circulación evitando el recojo de la misma.",
+   "b": "Persona sospechosa rondando las casas. Se observó a una persona desconocida caminando varias veces por la calle mirando dentro de las casas. Los vecinos están preocupados porque parece estar vigilando las viviendas para robar.",
+   "expected": false,
+   "jaccard": 0
+  },
+  {
+   "id": "P63",
+   "a": "pelea vecinos. pelea vecinos en estado de ebriedad",
+   "b": "pelea entre vecinos en estado alcoholico. vecinos peleando en la calle, causando mucho ruido.",
+   "expected": true,
+   "jaccard": 0.3
+  },
+  {
+   "id": "P64",
+   "a": "Corte de agua en el barrio. Desde la mañana no hay suministro de agua en varias casas del barrio. Los vecinos indican que el problema continúa desde hace horas.",
+   "b": "falta agua potable. el agua se corto a las 7 de la mañana y ya son las 7 de la noche y no lo restablecen",
+   "expected": true,
+   "jaccard": 0.118
+  }
+ ]
+}
